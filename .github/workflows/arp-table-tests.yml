@@ -53,6 +53,24 @@ jobs:
           }
           JSON
 
+      - name: Prepare compatibility copy for legacy JVM tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/test/java/net/i2p/android/router/util
+          python3 - <<'PY2'
+          from pathlib import Path
+          source = Path("app/src/main/java/com/example/connectivityandinternetaccesstest/ConnectivityAndInternetAccess.java")
+          target = Path("app/src/test/java/net/i2p/android/router/util/ConnectivityAndInternetAccess.java")
+          text = source.read_text()
+          text = text.replace(
+              "package com.example.connectivityandinternetaccesstest;",
+              "package net.i2p.android.router.util;",
+              1,
+          )
+          target.write_text(text)
+          PY2
+
       - name: Run unit tests
         run: |
           chmod +x gradlew
