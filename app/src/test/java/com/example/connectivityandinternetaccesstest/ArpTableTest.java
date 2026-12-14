@@ -16,7 +16,7 @@ public class ArpTableTest {
     @Test
     public void parsesRowsAndFlags() throws Exception {
         String table = "IP address       HW type     Flags       HW address            Mask     Device\n"
-                + "192.168.1.1     0x1         0x2         AA:BB:CC:DD:EE:FF     *        wlan0\n"
+                + "192.168.1.1     0x1         0x0         AA:BB:CC:DD:EE:FF     *        wlan0\n"
                 + "192.168.1.20    0x1         0x6         11:22:33:44:55:66     *        eth0\n";
 
         List<ArpTable.Entry> entries = ArpTable.read(new StringReader(table));
