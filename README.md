@@ -347,6 +347,16 @@ make the actual request
 run deeper diagnostics only when they add value
 ```
 
+## ARP diagnostics
+
+`ArpTable` provides a read-only parser for Android/Linux's `/proc/net/arp`
+neighbour table. It exposes the IPv4 address, hardware type, flags, MAC
+address, mask, and network interface, including helpers for complete,
+permanent, and published entries. The parser is deliberately independent from
+the network probe engine so it can be tested with deterministic procfs
+snapshots. An ARP entry describes local neighbour resolution only; it is not
+evidence that the Internet or a particular application service is reachable.
+
 ---
 
 ## License and attribution
