@@ -98,7 +98,11 @@ public final class ArpTable {
         }
 
         try {
-            long flags = Long.parseLong(columns[2], 16);
+            String flagsText = columns[2].toLowerCase(Locale.ROOT);
+            if (flagsText.startsWith("0x")) {
+                flagsText = flagsText.substring(2);
+            }
+            long flags = Long.parseLong(flagsText, 16);
             return new Entry(columns[0], columns[1], flags, columns[3], columns[4], columns[5]);
         } catch (NumberFormatException ignored) {
             return null;
@@ -131,7 +135,7 @@ public final class ArpTable {
     }
 
     private static boolean isHex(String value) {
-        return value != null && value.matches("(?i)[0-9a-f]+");
+        return value != null && value.matches("(?i)(0x)?[0-9a-f]+");
     }
 
     /** Immutable representation of one Linux ARP table row. */
